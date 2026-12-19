@@ -11,24 +11,37 @@
 body {
     min-height: 100vh;
     font-family: 'Poppins', sans-serif;
+    color: #fff;
     background:
         radial-gradient(circle at 20% 20%, #172d52 0%, transparent 35%),
         radial-gradient(circle at 80% 80%, #24164b 0%, transparent 35%),
         #080e1d;
-    color: #fff;
     overflow-x: hidden;
 }
 
-h1 {
-    background: rgba(12, 25, 48, 0.85);
-    color: #fff;
+/* Header */
+
+header {
     padding: 25px 15px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(1.4rem, 4vw, 2.2rem);
-    letter-spacing: 3px;
+    background: rgba(12, 25, 48, 0.85);
     border-bottom: 1px solid rgba(0, 212, 255, 0.3);
     box-shadow: 0 5px 30px rgba(0, 212, 255, 0.12);
 }
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    margin-top: 10px;
+    color: #8da6c9;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+}
+
+/* Choices */
 
 .choices {
     display: flex;
@@ -40,16 +53,18 @@ h1 {
 }
 
 .choise {
-    height: 175px;
     width: 175px;
-    border-radius: 50%;
+    height: 200px;
+    border-radius: 25px;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 12px;
     cursor: pointer;
     position: relative;
     background: linear-gradient(145deg, #172b4d, #101a30);
-    border: 3px solid rgba(0, 212, 255, 0.25);
+    border: 2px solid rgba(0, 212, 255, 0.25);
     box-shadow: 0 0 20px rgba(0, 212, 255, 0.12);
     transition: all 0.35s ease;
 }
@@ -66,9 +81,9 @@ h1 {
     transform: scale(0.95);
 }
 
-img {
-    height: 150px;
-    width: 150px;
+.choise img {
+    width: 135px;
+    height: 135px;
     object-fit: cover;
     border-radius: 50%;
     transition: transform 0.35s ease;
@@ -78,16 +93,25 @@ img {
     transform: rotate(8deg);
 }
 
+.choise span {
+    color: #00d4ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+}
+
+/* Score Board */
+
 .score-board {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 5rem;
+    gap: 3rem;
     margin-top: 75px;
 }
 
 .score {
-    min-width: 150px;
+    min-width: 155px;
     padding: 25px 35px;
     border-radius: 20px;
     background: rgba(21, 35, 62, 0.8);
@@ -110,11 +134,22 @@ img {
 
 .score p:last-child {
     margin-top: 8px;
-    font-size: 1rem;
+    font-size: 0.85rem;
     color: #b9c7dd;
     letter-spacing: 2px;
-    text-transform: uppercase;
 }
+
+/* VS */
+
+.vs {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffca58;
+    text-shadow: 0 0 15px rgba(255, 202, 88, 0.6);
+}
+
+/* Message */
 
 .msg-container {
     margin-top: 65px;
@@ -123,9 +158,10 @@ img {
 
 #msg {
     display: inline-block;
+    max-width: 100%;
     background: linear-gradient(135deg, #142b4c, #1c1741);
     color: #fff;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 600;
     padding: 18px 30px;
     border-radius: 15px;
@@ -143,35 +179,57 @@ img {
     }
 }
 
-/* Responsive design */
+/* Footer */
+
+footer {
+    margin-top: 85px;
+    padding: 20px;
+    color: #71839f;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* Responsive */
+
 @media (max-width: 600px) {
     h1 {
         letter-spacing: 1px;
     }
 
+    .subtitle {
+        font-size: 0.6rem;
+        letter-spacing: 1px;
+    }
+
     .choices {
-        gap: 1.2rem;
-        margin-top: 50px;
-    }
-
-    .choise {
-        width: 105px;
-        height: 105px;
-    }
-
-    img {
-        width: 88px;
-        height: 88px;
-    }
-
-    .score-board {
         gap: 1rem;
         margin-top: 50px;
     }
 
+    .choise {
+        width: 100px;
+        height: 130px;
+        border-radius: 18px;
+        gap: 8px;
+    }
+
+    .choise img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .choise span {
+        font-size: 0.65rem;
+    }
+
+    .score-board {
+        gap: 0.8rem;
+        margin-top: 55px;
+    }
+
     .score {
-        min-width: 125px;
-        padding: 20px 15px;
+        min-width: 110px;
+        padding: 20px 12px;
     }
 
     #user-score,
@@ -179,12 +237,26 @@ img {
         font-size: 2.5rem;
     }
 
+    .vs {
+        font-size: 1rem;
+    }
+
     #msg {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         padding: 15px 18px;
     }
 
-    .msg-container {
-        margin-top: 50px;
+    footer {
+        margin-top: 65px;
+    }
+}
+
+@media (max-width: 350px) {
+    .choices {
+        gap: 0.6rem;
+    }
+
+    .choise {
+        width: 90px;
     }
 }
