@@ -1,38 +1,61 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rock Paper Scissors Game</title>
+    <meta name="theme-color" content="#080e1d">
+    <title>Rock Paper Scissors | Arcade Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>⚡ ROCK PAPER SCISSORS ⚡</h1>
-    
-    <div class="choices">
-        <div class="choise" id="rock">
-            <img src="./images/rock.jpg" alt="">
-        </div>
-        <div class="choise" id="paper">
-            <img src="./images/paper.jpg" alt="">
-        </div>
-        <div class="choise" id="scissors">
-            <img src="./images/scissor.jpg" alt="">
-        </div>
-    </div>
-    <div class="score-board">
-        <div class="score">
-            <p id="user-score">0</p>
-            <p>You</p>
-        </div>
-        <div class="score">
-            <p id="comp-score">0</p>
-            <p>Comp</p>
-        </div>
-    </div>
-    <div class="msg-container">
-        <p id="msg">Choose your move and challenge the computer!</p>
-    </div>
+
+    <header>
+        <h1>⚡ ROCK PAPER SCISSORS ⚡</h1>
+        <p class="subtitle">CHOOSE YOUR MOVE & CHALLENGE THE COMPUTER</p>
+    </header>
+
+    <main>
+        <section class="choices">
+            <div class="choise" id="rock">
+                <img src="./images/rock.jpg" alt="Rock">
+                <span>ROCK</span>
+            </div>
+
+            <div class="choise" id="paper">
+                <img src="./images/paper.jpg" alt="Paper">
+                <span>PAPER</span>
+            </div>
+
+            <div class="choise" id="scissors">
+                <img src="./images/scissor.jpg" alt="Scissors">
+                <span>SCISSORS</span>
+            </div>
+        </section>
+
+        <section class="score-board">
+            <div class="score">
+                <p id="user-score">0</p>
+                <p>YOU</p>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="score">
+                <p id="comp-score">0</p>
+                <p>COMPUTER</p>
+            </div>
+        </section>
+
+        <section class="msg-container">
+            <p id="msg">Choose your move and challenge the computer!</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Made with ❤️ & JavaScript</p>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
